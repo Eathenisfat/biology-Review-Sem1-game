@@ -429,6 +429,8 @@ export function mountGame(host, opts = {}) {
       keyHandler = (e) => {
         if (e.key === "Enter" && !e.repeat) { e.preventDefault(); btn.click(); }
       };
+      // focus right away so an Enter pressed immediately still reaches the game
+      btn.focus();
       focusSoon(btn);
     }
 

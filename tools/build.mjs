@@ -64,13 +64,15 @@ const bmJs = await bundle("src/bookmarklet-entry.js");
 const bookmarklet = "javascript:" + bmJs.replace(/[%#\r\n\t]|[^\x00-\x7f]/gu, (c) => encodeURIComponent(c));
 out("downloads/bookmarklet/bookmarklet.txt", bookmarklet + "\n");
 
-// Firefox won't save a bookmark longer than 65,536 characters, so it gets a
-// compressed copy that unpacks itself. That needs eval, which a few strict
-// sites block, so the full version stays the main one.
+// Small version for iPad Safari and Firefox (Firefox won't save a bookmark over
+// 65,536 characters, and an 80 KB paste is a lot for the iPad's bookmark editor).
+// The game is compressed and unpacked by a tiny built-in decoder, which works on
+// any iPad. It runs the game with eval, which a few strict sites block.
 const packed = deflateRawSync(Buffer.from(bmJs), { level: 9 }).toString("base64");
-const firefoxBookmarklet = "javascript:" + `(async()=>{try{const r=new Response(new Blob([Uint8Array.from(atob("${packed}"),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("deflate-raw")));(0,eval)(await r.text())}catch(e){alert("Under the Lens can't open on this page. Go to https://example.com and click the bookmark there.")}})()`.replace(/[%#\r\n\t ]|[^\x00-\x7f]/gu, (c) => encodeURIComponent(c));
-if (firefoxBookmarklet.length > 65536) throw new Error("Firefox bookmarklet is too long");
-out("downloads/bookmarklet/bookmarklet-firefox.txt", firefoxBookmarklet + "\n");
+const loader = (await bundle("src/small-loader.js")).replace("__PAYLOAD__", packed);
+const smallBookmarklet = "javascript:" + loader.replace(/[%#\r\n\t ]|[^\x00-\x7f]/gu, (c) => encodeURIComponent(c));
+if (smallBookmarklet.length > 65536) throw new Error("Small bookmarklet is too long for Firefox");
+out("downloads/bookmarklet/bookmarklet-small-ipad-firefox.txt", smallBookmarklet + "\n");
 out("downloads/bookmarklet/install-bookmarklet.html", `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -115,12 +117,12 @@ out("downloads/bookmarklet/install-bookmarklet.html", `<!DOCTYPE html>
   </div>
 
   <div class="box">
-    <b>Using Firefox?</b> The full version is too long for Firefox to save. Use this smaller one instead (drag it, or copy it the same way):
+    <b>On an iPad, or using Firefox?</b> Use this smaller version instead. On an iPad: tap <b>Copy small version</b>, then follow the iPad steps in README.md.
     <br>
-    <a class="drag" href="${esc(firefoxBookmarklet)}">🔬 Under the Lens (Firefox)</a>
-    <textarea id="code-ff" readonly>${esc(firefoxBookmarklet)}</textarea>
-    <p><button id="copy-ff">Copy Firefox code</button> <span id="copied-ff" class="muted"></span></p>
-    <p class="muted">The Firefox version doesn't work on a few strict sites (like Google or GitHub). If nothing happens, go to <b>example.com</b> and click it there.</p>
+    <a class="drag" href="${esc(smallBookmarklet)}">🔬 Under the Lens (small)</a>
+    <textarea id="code-ff" readonly>${esc(smallBookmarklet)}</textarea>
+    <p><button id="copy-ff">Copy small version</button> <span id="copied-ff" class="muted"></span></p>
+    <p class="muted">The small version doesn't work on a few strict sites (like Google). If nothing happens, go to <b>example.com</b> or <b>wikipedia.org</b> and use it there.</p>
   </div>
 
   <p class="muted">To play: go to any normal website (for example wikipedia.org) and click the bookmark. Click it again, or press <b>Close ✕</b>, to put the page back.
