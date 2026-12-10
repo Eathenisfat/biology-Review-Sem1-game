@@ -41,7 +41,7 @@ export const UNITS = [
       { final: 13, term: "Density-dependent limiting factor", alts: ["density dependent", "density dependent factor", "density-dependent factor"], def: "A limiting factor whose effect gets stronger as a population gets more crowded, like competition, predation, and disease." },
       { final: 13, term: "Density-independent limiting factor", alts: ["density independent", "density independent factor", "density-independent factor"], def: "A limiting factor that affects a population no matter how big it is, like floods, fires, droughts, and extreme weather." },
       { final: 22, term: "Native species", alts: ["native", "native plants", "native plant"], def: "A species that naturally lives in an area and has been part of that ecosystem for a long time." },
-      { final: 22, term: "Invasive species", alts: ["invasive", "nonnative species"], def: "A species brought into a new area (usually by people) that spreads fast and harms the native ecosystem." },
+      { final: 22, term: "Invasive species", alts: ["invasive", "invasive species"], def: "A species brought into a new area (usually by people) that spreads fast and harms the native ecosystem." },
       { final: 23, term: "Adaptation", alts: ["adaptations"], def: "An inherited trait that helps an organism survive and reproduce in its environment." },
       { final: 23, term: "Natural selection", alts: ["survival of the fittest"], def: "The process where organisms with helpful traits survive and reproduce more, so those traits become more common in the population over generations." },
     ],
@@ -71,7 +71,7 @@ export const UNITS = [
       },
       {
         q: "What happens to a population when the birth rate is higher than the death rate? What if the death rate is higher? What if they are equal?",
-        a: "Birth rate > death rate: the population grows. Death rate > birth rate: the population shrinks. Equal: the population stays about the same size (stable).",
+        a: "Birth rate > death rate: the population grows. Death rate > birth rate: the population shrinks. Equal: the population stays about the same size (stable). (This assumes no animals are moving in or out of the area.)",
         points: ["Births higher → population increases", "Deaths higher → population decreases", "Equal → population stays stable"],
       },
       {
@@ -292,12 +292,12 @@ export const UNITS = [
       { final: 15, term: "Cell theory", alts: [], def: "The idea that all living things are made of cells, cells are the basic unit of life, and all cells come from existing cells." },
       { final: 16, term: "Magnification", alts: ["total magnification"], def: "How many times larger an object looks through a microscope. Ocular lens × objective lens." },
       { final: 6, term: "Cell wall", alts: [], def: "A stiff outer layer outside the cell membrane that supports and protects the cell. Found in plant cells (and bacteria and fungi), NOT animal cells." },
-      { final: 6, term: "Chloroplast", alts: ["chloroplasts"], def: "The organelle that does photosynthesis, turning sunlight into food (glucose). Found in plant cells only." },
+      { final: 6, term: "Chloroplast", alts: ["chloroplasts"], def: "The organelle that does photosynthesis, turning sunlight into food (glucose). Found in plant cells (and algae), not animal cells." },
       { final: 6, term: "Central vacuole", alts: ["vacuole", "large central vacuole"], def: "A large sac that stores water and keeps a plant cell firm. Plants have one big one; animal cells have small ones or none." },
       { final: 6, term: "Lysosome", alts: ["lysosomes"], def: "A small sac of digestive enzymes that breaks down waste and old cell parts. Mainly found in animal cells." },
       { final: 6, term: "Golgi apparatus", alts: ["golgi", "golgi body", "golgi complex"], def: "The organelle that packages, sorts, and ships proteins to where they need to go." },
       { final: 6, term: "Endoplasmic reticulum", alts: ["er", "rough er", "smooth er"], def: "A network of folded membranes that moves materials through the cell. The rough one has ribosomes and makes proteins." },
-      { final: 7, term: "Facilitated diffusion", alts: [], def: "Passive transport where molecules move from high to low concentration THROUGH a protein channel in the membrane. No energy needed." },
+      { final: 7, term: "Facilitated diffusion", alts: [], def: "Passive transport where molecules move from high to low concentration THROUGH a protein (a channel or carrier) in the membrane. No energy needed." },
       { final: 8, term: "Endocytosis", alts: [], def: "Active transport where the cell membrane wraps around something outside and pulls it INTO the cell." },
       { final: 8, term: "Exocytosis", alts: [], def: "Active transport where a vesicle joins the cell membrane and pushes its contents OUT of the cell." },
       { final: 9, term: "Negative feedback", alts: ["negative feedback loop"], def: "A response that REVERSES a change to bring the body back to normal, like sweating when you get too hot." },
@@ -383,8 +383,8 @@ export const UNITS = [
       {
         final: 7,
         q: "Explain diffusion, osmosis, and facilitated diffusion. How are they alike?",
-        a: "Diffusion: particles move from high to low concentration across the membrane. Osmosis: WATER diffuses across a selectively permeable membrane. Facilitated diffusion: particles that can't pass through the lipid bilayer (like glucose or ions) move from high to low concentration through a protein channel. All three are passive transport, so no energy (ATP) is needed.",
-        points: ["Diffusion = high to low concentration", "Osmosis = diffusion of water", "Facilitated diffusion = uses a protein channel", "All are passive (no energy)"],
+        a: "Diffusion: particles move from high to low concentration across the membrane. Osmosis: WATER diffuses across a selectively permeable membrane. Facilitated diffusion: particles that can't pass through the lipid bilayer (like glucose or ions) move from high to low concentration through a channel or carrier protein. All three are passive transport, so no energy (ATP) is needed.",
+        points: ["Diffusion = high to low concentration", "Osmosis = diffusion of water", "Facilitated diffusion = uses a channel or carrier protein", "All are passive (no energy)"],
       },
       {
         final: 8,
@@ -512,6 +512,59 @@ export const UNITS = [
       },
     ],
   },
+];
+
+// Pairs of terms that both fit each other's definition (one is a kind of the
+// other, or they mean nearly the same thing). A multiple-choice question for
+// one never offers the other as a wrong answer.
+export const CONFUSABLE = [
+  // ecology
+  ["Herbivore", "Primary consumer"],
+  ["Carnivore", "Secondary consumer"],
+  ["Carnivore", "Tertiary consumer"],
+  ["Consumer", "Herbivore"],
+  ["Consumer", "Carnivore"],
+  ["Consumer", "Omnivore"],
+  ["Consumer", "Decomposer"],
+  ["Consumer", "Primary consumer"],
+  ["Consumer", "Secondary consumer"],
+  ["Consumer", "Tertiary consumer"],
+  ["Symbiosis", "Mutualism"],
+  ["Symbiosis", "Commensalism"],
+  ["Symbiosis", "Parasitism"],
+  ["Limiting factor", "Density-dependent limiting factor"],
+  ["Limiting factor", "Density-independent limiting factor"],
+  ["Limiting factor", "Competition"],
+  ["Food chain", "Food web"],
+  ["Trophic level", "Energy pyramid"],
+  // chemistry
+  ["Macromolecule", "Polymer"],
+  ["Macromolecule", "Protein"],
+  ["Macromolecule", "Carbohydrate"],
+  ["Macromolecule", "Lipid"],
+  ["Macromolecule", "Nucleic acid"],
+  ["Monomer", "Amino acid"],
+  ["Monomer", "Monosaccharide"],
+  ["Compound", "Macromolecule"],
+  ["Ion", "Ionic bond"],
+  // cells
+  ["Cell membrane", "Phospholipid bilayer"],
+  ["Cell membrane", "Selectively permeable"],
+  ["Diffusion", "Passive transport"],
+  ["Diffusion", "Facilitated diffusion"],
+  ["Diffusion", "Osmosis"],
+  ["Osmosis", "Passive transport"],
+  ["Facilitated diffusion", "Passive transport"],
+  ["Active transport", "Endocytosis"],
+  ["Active transport", "Exocytosis"],
+  ["Homeostasis", "Negative feedback"],
+  // enzymes
+  ["Catalyst", "Enzyme"],
+  ["Catalyst", "Catalase"],
+  ["Enzyme", "Catalase"],
+  ["Reactant", "Substrate"],
+  ["Active site", "Lock-and-key model"],
+  ["Active site", "Enzyme-substrate complex"],
 ];
 
 export const RULES = {

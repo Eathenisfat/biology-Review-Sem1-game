@@ -1,0 +1,82 @@
+# Builds every version of the game and attaches the files to the run.
+# Push a tag like v1.0.1 to also publish them on a GitHub Release.
+name: Build all versions
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  web-windows-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Web page, bookmarklets, answer key
+        run: npm run build
+      - name: Windows .exe
+        run: node tools/build-desktop.mjs --only=windows
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Android .apk
+        working-directory: platforms/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          mkdir -p ../../downloads/android
+          cp app/build/outputs/apk/release/app-release.apk ../../downloads/android/UnderTheLens.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-android-web
+          path: |
+            downloads/windows/UnderTheLens.exe
+            downloads/android/UnderTheLens.apk
+            downloads/bookmarklet/
+            game/Under-the-Lens.html
+            answer-key.html
+            ANSWER_KEY.md
+
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Mac .app (signed ad-hoc with codesign)
+        run: node tools/build-desktop.mjs --only=mac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: downloads/mac/UnderTheLens-mac.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [web-windows-android, mac]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/windows-android-web/downloads/windows/UnderTheLens.exe
+            out/windows-android-web/downloads/android/UnderTheLens.apk
+            out/windows-android-web/game/Under-the-Lens.html
+            out/windows-android-web/answer-key.html
+            out/mac/UnderTheLens-mac.zip

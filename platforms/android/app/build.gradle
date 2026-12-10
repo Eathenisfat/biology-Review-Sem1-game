@@ -1,0 +1,43 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "edu.review.underthelens"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "edu.review.underthelens"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    // A shared signing key that lives in the repo, so every build (yours, a
+    // classmate's, or GitHub's) can install over the previous version.
+    // It is NOT secret; this app is never published to the Play Store.
+    signingConfigs {
+        shared {
+            storeFile file("../shared-signing.keystore")
+            storePassword "underthelens"
+            keyAlias "underthelens"
+            keyPassword "underthelens"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.shared
+        }
+        debug {
+            signingConfig signingConfigs.shared
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

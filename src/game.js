@@ -3,7 +3,7 @@
 // same code runs as a web page, inside the desktop/phone apps, and injected
 // onto any site by the bookmarklet.
 
-import { UNITS, RULES } from "./questions.js";
+import { UNITS, RULES, CONFUSABLE } from "./questions.js";
 
 const SAVE_KEY = "under-the-lens:sem1:v1";
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -78,25 +78,46 @@ function editDistance(a, b) {
   }
   return dp[a.length][b.length];
 }
-// returns "exact", "close" (counted right, but a spelling note is shown) or null
-export function checkTyped(input, item) {
-  const guess = singular(normalize(input));
-  if (!guess) return null;
-  const targets = [item.term, ...(item.alts || [])].map((t) => singular(normalize(t)));
-  if (targets.includes(guess)) return "exact";
-  for (const t of targets) {
-    const allowed = t.length <= 4 ? 0 : t.length <= 8 ? 1 : 2;
-    if (editDistance(guess, t) <= allowed) return "close";
-  }
-  return null;
+const answersFor = (item) => [item.term, ...(item.alts || [])].map((t) => singular(normalize(t)));
+const typoAllowance = (t) => (t.length <= 4 ? 0 : t.length <= 8 ? 1 : 2);
+
+// returns "exact", "close" (counted right, but a spelling note is shown) or null.
+// `others` are the other vocab items in the unit: a typo is only forgiven when
+// the guess isn't just as close to one of them, so "hypertonic" never counts
+// for "hypotonic" and "exocytosis" never counts for "endocytosis".
+export function checkTyped(input, item, others = []) {
+  const raw = normalize(input);
+  if (!raw) return null;
+  const guesses = [...new Set([singular(raw), raw])]; // with and without a trailing "s"
+  if (answersFor(item).some((t) => guesses.includes(t))) return "exact";
+  // how far the guess is from an item's answers (Infinity = outside the typo allowance)
+  const gap = (it) => {
+    let best = Infinity;
+    for (const t of answersFor(it)) for (const g of guesses) {
+      const d = editDistance(g, t);
+      if (d <= typoAllowance(t) && d < best) best = d;
+    }
+    return best;
+  };
+  const mine = gap(item);
+  if (mine === Infinity) return null;
+  // a typo only counts if it's strictly closer to this term than to any other
+  for (const other of others) if (other !== item && gap(other) <= mine) return null;
+  return "close";
 }
 
+// true when b shouldn't be a wrong choice on a's multiple-choice question
 function overlaps(a, b) {
   const x = normalize(a.term), y = normalize(b.term);
-  return x.includes(y) || y.includes(x);
+  if (x.includes(y) || y.includes(x)) return true;
+  return CONFUSABLE.some(([p, q]) => (p === a.term && q === b.term) || (p === b.term && q === a.term));
 }
 function finalTag(item) {
   return item.final ? h("span", { class: "final-tag", title: `Question ${item.final} on the final review sheet`, text: `FINAL REVIEW #${item.final}` }) : null;
+}
+
+export function wrongChoicesFor(unit, item) {
+  return unit.vocab.filter((v) => v !== item && !overlaps(v, item));
 }
 
 /* ---------------- saved progress ---------------- */
@@ -320,7 +341,7 @@ export function mountGame(host, opts = {}) {
   function vocabQuestion(unit, item) {
     const typed = Math.random() < 0.45;
     if (typed) return { kind: "typed", item, unit };
-    const others = shuffle(unit.vocab.filter((v) => v !== item && !overlaps(v, item))).slice(0, 3);
+    const others = shuffle(wrongChoicesFor(unit, item)).slice(0, 3);
     return { kind: "choice", item, unit, options: shuffle([item, ...others]) };
   }
   function buildLevel(unit) {
@@ -429,6 +450,8 @@ export function mountGame(host, opts = {}) {
       keyHandler = (e) => {
         if (e.key === "Enter" && !e.repeat) { e.preventDefault(); btn.click(); }
       };
+      // focus right away so an Enter pressed immediately still reaches the game
+      btn.focus();
       focusSoon(btn);
     }
 
@@ -503,7 +526,7 @@ export function mountGame(host, opts = {}) {
       function submit(gaveUp) {
         if (!gaveUp && !input.value.trim()) { input.focus(); return; }
         input.disabled = true; check.disabled = true; giveUp.disabled = true;
-        const result = gaveUp === true ? null : checkTyped(input.value, q.item);
+        const result = gaveUp === true ? null : checkTyped(input.value, q.item, q.unit.vocab);
         let fb;
         if (result) {
           const p = award(RULES.points.typed);
