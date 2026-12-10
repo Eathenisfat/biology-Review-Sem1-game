@@ -81,7 +81,7 @@ Questions tagged **🔖 FINAL REVIEW #n** match question *n* on the class final 
 | V26 | **Density-dependent limiting factor**<br><sub>also accepted: density dependent, density dependent factor, density-dependent factor</sub><br>🔖 FINAL REVIEW #13 | A limiting factor whose effect gets stronger as a population gets more crowded, like competition, predation, and disease. |
 | V27 | **Density-independent limiting factor**<br><sub>also accepted: density independent, density independent factor, density-independent factor</sub><br>🔖 FINAL REVIEW #13 | A limiting factor that affects a population no matter how big it is, like floods, fires, droughts, and extreme weather. |
 | V28 | **Native species**<br><sub>also accepted: native, native plants, native plant</sub><br>🔖 FINAL REVIEW #22 | A species that naturally lives in an area and has been part of that ecosystem for a long time. |
-| V29 | **Invasive species**<br><sub>also accepted: invasive, nonnative species</sub><br>🔖 FINAL REVIEW #22 | A species brought into a new area (usually by people) that spreads fast and harms the native ecosystem. |
+| V29 | **Invasive species**<br><sub>also accepted: invasive, invasive species</sub><br>🔖 FINAL REVIEW #22 | A species brought into a new area (usually by people) that spreads fast and harms the native ecosystem. |
 | V30 | **Adaptation**<br><sub>also accepted: adaptations</sub><br>🔖 FINAL REVIEW #23 | An inherited trait that helps an organism survive and reproduce in its environment. |
 | V31 | **Natural selection**<br><sub>also accepted: survival of the fittest</sub><br>🔖 FINAL REVIEW #23 | The process where organisms with helpful traits survive and reproduce more, so those traits become more common in the population over generations. |
 
@@ -113,7 +113,7 @@ Biotic factors are living or once-living things (grass, deer, bacteria, a fallen
 
 **S5. What happens to a population when the birth rate is higher than the death rate? What if the death rate is higher? What if they are equal?**
 
-Birth rate > death rate: the population grows. Death rate > birth rate: the population shrinks. Equal: the population stays about the same size (stable).
+Birth rate > death rate: the population grows. Death rate > birth rate: the population shrinks. Equal: the population stays about the same size (stable). (This assumes no animals are moving in or out of the area.)
 
 *Key points:* Births higher → population increases; Deaths higher → population decreases; Equal → population stays stable
 
@@ -348,12 +348,12 @@ An ionic bond forms when one atom transfers (gives) electrons to another. One be
 | V20 | **Cell theory**<br>🔖 FINAL REVIEW #15 | The idea that all living things are made of cells, cells are the basic unit of life, and all cells come from existing cells. |
 | V21 | **Magnification**<br><sub>also accepted: total magnification</sub><br>🔖 FINAL REVIEW #16 | How many times larger an object looks through a microscope. Ocular lens × objective lens. |
 | V22 | **Cell wall**<br>🔖 FINAL REVIEW #6 | A stiff outer layer outside the cell membrane that supports and protects the cell. Found in plant cells (and bacteria and fungi), NOT animal cells. |
-| V23 | **Chloroplast**<br><sub>also accepted: chloroplasts</sub><br>🔖 FINAL REVIEW #6 | The organelle that does photosynthesis, turning sunlight into food (glucose). Found in plant cells only. |
+| V23 | **Chloroplast**<br><sub>also accepted: chloroplasts</sub><br>🔖 FINAL REVIEW #6 | The organelle that does photosynthesis, turning sunlight into food (glucose). Found in plant cells (and algae), not animal cells. |
 | V24 | **Central vacuole**<br><sub>also accepted: vacuole, large central vacuole</sub><br>🔖 FINAL REVIEW #6 | A large sac that stores water and keeps a plant cell firm. Plants have one big one; animal cells have small ones or none. |
 | V25 | **Lysosome**<br><sub>also accepted: lysosomes</sub><br>🔖 FINAL REVIEW #6 | A small sac of digestive enzymes that breaks down waste and old cell parts. Mainly found in animal cells. |
 | V26 | **Golgi apparatus**<br><sub>also accepted: golgi, golgi body, golgi complex</sub><br>🔖 FINAL REVIEW #6 | The organelle that packages, sorts, and ships proteins to where they need to go. |
 | V27 | **Endoplasmic reticulum**<br><sub>also accepted: er, rough er, smooth er</sub><br>🔖 FINAL REVIEW #6 | A network of folded membranes that moves materials through the cell. The rough one has ribosomes and makes proteins. |
-| V28 | **Facilitated diffusion**<br>🔖 FINAL REVIEW #7 | Passive transport where molecules move from high to low concentration THROUGH a protein channel in the membrane. No energy needed. |
+| V28 | **Facilitated diffusion**<br>🔖 FINAL REVIEW #7 | Passive transport where molecules move from high to low concentration THROUGH a protein (a channel or carrier) in the membrane. No energy needed. |
 | V29 | **Endocytosis**<br>🔖 FINAL REVIEW #8 | Active transport where the cell membrane wraps around something outside and pulls it INTO the cell. |
 | V30 | **Exocytosis**<br>🔖 FINAL REVIEW #8 | Active transport where a vesicle joins the cell membrane and pushes its contents OUT of the cell. |
 | V31 | **Negative feedback**<br><sub>also accepted: negative feedback loop</sub><br>🔖 FINAL REVIEW #9 | A response that REVERSES a change to bring the body back to normal, like sweating when you get too hot. |
@@ -443,9 +443,9 @@ Plant cells only: cell wall (support and protection), chloroplasts (photosynthes
 
 **S14. Explain diffusion, osmosis, and facilitated diffusion. How are they alike?** 🔖 FINAL REVIEW #7
 
-Diffusion: particles move from high to low concentration across the membrane. Osmosis: WATER diffuses across a selectively permeable membrane. Facilitated diffusion: particles that can't pass through the lipid bilayer (like glucose or ions) move from high to low concentration through a protein channel. All three are passive transport, so no energy (ATP) is needed.
+Diffusion: particles move from high to low concentration across the membrane. Osmosis: WATER diffuses across a selectively permeable membrane. Facilitated diffusion: particles that can't pass through the lipid bilayer (like glucose or ions) move from high to low concentration through a channel or carrier protein. All three are passive transport, so no energy (ATP) is needed.
 
-*Key points:* Diffusion = high to low concentration; Osmosis = diffusion of water; Facilitated diffusion = uses a protein channel; All are passive (no energy)
+*Key points:* Diffusion = high to low concentration; Osmosis = diffusion of water; Facilitated diffusion = uses a channel or carrier protein; All are passive (no energy)
 
 **S15. What are endocytosis and exocytosis? Are they active or passive transport?** 🔖 FINAL REVIEW #8
 
