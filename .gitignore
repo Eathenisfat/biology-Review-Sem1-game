@@ -1,0 +1,10 @@
+node_modules/
+.tmp/
+platforms/desktop/bin/
+platforms/desktop/dist/
+platforms/android/.gradle/
+platforms/android/app/build/
+platforms/android/build/
+platforms/android/local.properties
+*.keystore
+!platforms/android/debug-shared.keystore

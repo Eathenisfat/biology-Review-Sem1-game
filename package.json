@@ -1,0 +1,15 @@
+{
+  "name": "under-the-lens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Under the Lens: a Semester 1 biology review game (web, Windows, Mac, Android, bookmarklet).",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:desktop": "node tools/build-desktop.mjs"
+  },
+  "devDependencies": {
+    "@neutralinojs/neu": "^11.8.0",
+    "esbuild": "^0.25.0"
+  }
+}
